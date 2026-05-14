@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Real Madrid</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:
+linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+url("img/imagens/RMW.JPG") center/cover no-repeat;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+width:700px;
+background:rgba(255,255,255,.95);
+padding:30px;
+border-radius:20px;
+border:2px solid #ffc400;
+box-shadow:0 0 30px rgba(212,175,55,.35);
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+color:#463200;
+}
+
+#pergunta{
+font-size:22px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.btn{
+display:block;
+width:100%;
+padding:15px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+background:black;
+color:white;
+cursor:pointer;
+font-size:16px;
+transition:.3s;
+}
+
+.btn:hover{
+background:#1E90FF;
+transform:scale(1.03);
+}
+
+.pontuacao{
+margin-top:15px;
+font-weight:bold;
+}
+
+#resultado{
+display:none;
+text-align:center;
+font-size:24px;
+margin-top:20px;
+}
+
+#reiniciar{
+display:none;
+background:red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1> Quiz Real Madrid</h1>
+
+<div id="quiz">
+
+<div id="pergunta"></div>
+
+<div id="opcoes"></div>
+
+<div class="pontuacao">
+Pontuação: <span id="score">0</span>
+</div>
+
+</div>
+
+<div id="resultado"></div>
+
+<button id="reiniciar" class="btn">
+Jogar Novamente
+</button>
+
+</div>
+
+<script>
+
+const perguntas=[
+
+{
+pergunta:"Quem marcou o gol da vitória do Real Madrid na final da Champions League 2002 contra o Bayer Leverkusen?",
+opcoes:["Raúl","Roberto Carlos","Zinedine Zidane","Luis Figo"],
+resposta:2
+},
+
+{
+pergunta:"Quantas Champions o Real Madrid conquistou consecutivamente entre 2016 e 2018?",
+opcoes:["2","3","4","5"],
+resposta:1
+},
+
+{
+pergunta:"Quem foi o treinador do Real Madrid durante 'La Décima' em 2014?",
+opcoes:["José Mourinho","Carlo Ancelotti","Zidane","Del Bosque"],
+resposta:1
+},
+
+{
+pergunta:"Qual jogador tem mais partidas pelo Real Madrid?",
+opcoes:["Sergio Ramos","Raúl","Iker Casillas","Karim Benzema"],
+resposta:1
+},
+
+{
+pergunta:"Contra qual clube o Real Madrid venceu sua primeira Champions moderna em 1998?",
+opcoes:["Juventus","Ajax","Borussia Dortmund","Bayern"],
+resposta:0
+},
+
+{
+pergunta:"Quem marcou o gol aos 93 minutos na final da Champions de 2014?",
+opcoes:["Bale","Cristiano Ronaldo","Sergio Ramos","Di María"],
+resposta:2
+},
+
+{
+pergunta:"Qual camisa Cristiano Ronaldo usou no Real Madrid?",
+opcoes:["9","10","7","11"],
+resposta:2
+},
+
+{
+pergunta:"Quem foi eleito presidente do Real Madrid em 2000 iniciando a era Galácticos?",
+opcoes:["Florentino Pérez","Ramón Calderón","Joan Laporta","Santiago Bernabéu"],
+resposta:0
+},
+
+{
+pergunta:"Quem eliminou o Real Madrid na semifinal da Champions 2012 nos pênaltis?",
+opcoes:["Barcelona","Bayern de Munique","Chelsea","Manchester United"],
+resposta:1
+},
+
+{
+pergunta:"Qual jogador marcou 5 gols em uma partida da Champions pelo Real Madrid em 2015?",
+opcoes:["Benzema","Raúl","Cristiano Ronaldo","Bale"],
+resposta:2
+}
+
+];
+
+let atual=0;
+let pontos=0;
+
+const pergunta=document.getElementById("pergunta");
+const opcoes=document.getElementById("opcoes");
+const score=document.getElementById("score");
+const resultado=document.getElementById("resultado");
+const reiniciar=document.getElementById("reiniciar");
+
+function carregarPergunta(){
+
+let p=perguntas[atual];
+
+pergunta.innerHTML=
+`${atual+1}. ${p.pergunta}`;
+
+opcoes.innerHTML="";
+
+p.opcoes.forEach((texto,index)=>{
+
+let botao=document.createElement("button");
+
+botao.innerText=texto;
+
+botao.classList.add("btn");
+
+botao.onclick=()=>verificar(index);
+
+opcoes.appendChild(botao);
+
+});
+
+}
+
+function verificar(indice){
+
+let correta=perguntas[atual].resposta;
+
+let botoes=document.querySelectorAll("#opcoes .btn");
+
+botoes.forEach(btn=>btn.disabled=true);
+
+if(indice===correta){
+
+botoes[indice].style.background="green";
+
+pontos++;
+
+score.innerText=pontos;
+
+}
+else{
+
+botoes[indice].style.background="red";
+
+botoes[correta].style.background="green";
+
+}
+
+setTimeout(()=>{
+
+atual++;
+
+if(atual<perguntas.length){
+
+carregarPergunta();
+
+}
+else{
+
+mostrarResultado();
+
+}
+
+},1500);
+
+}
+
+function mostrarResultado(){
+
+document.getElementById("quiz").style.display="none";
+
+resultado.style.display="block";
+
+resultado.innerHTML=
+`🏆 Fim do Quiz<br><br>
+Você acertou ${pontos} de ${perguntas.length} perguntas`;
+
+reiniciar.style.display="block";
+
+}
+
+reiniciar.onclick=()=>{
+
+atual=0;
+pontos=0;
+
+score.innerText=0;
+
+resultado.style.display="none";
+
+reiniciar.style.display="none";
+
+document.getElementById("quiz").style.display="block";
+
+carregarPergunta();
+
+};
+
+carregarPergunta();
+
+</script>
+
+</body>
+</html>
